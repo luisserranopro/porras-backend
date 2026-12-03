@@ -1,0 +1,13 @@
+name: porras_backend
+description: Sincroniza los partidos de football-data.org con el Firestore de Porras.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  porras_core:
+    path: packages/porras_core
+  googleapis_auth: '>=1.6.0 <3.0.0'
+  http: ^1.2.0

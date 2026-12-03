@@ -1,0 +1,8 @@
+.dart_tool/
+.packages
+build/
+pubspec.lock
+# Claves: NUNCA al repositorio (van en los secretos de GitHub Actions)
+*.json
+!packages/**/*.json
+.env

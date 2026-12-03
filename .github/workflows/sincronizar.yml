@@ -1,0 +1,26 @@
+name: Sincronizar partidos
+
+on:
+  schedule:
+    # Cada 15 minutos (minutos 7, 22, 37 y 52, para evitar la hora en punto,
+    # cuando GitHub va más cargado y retrasa los trabajos programados)
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch: # botón "Run workflow" para lanzarlo a mano
+
+concurrency:
+  group: sincronizar
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart run bin/sincronizar.dart
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          COMPETICIONES: ${{ vars.COMPETICIONES || 'PD,CL' }}
